@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Granbury Roundup — Homepage Mockup (GitHub Version)</title>
+    <meta name="description" content="Design mockup of The Granbury Roundup as a standalone website: latest briefing, city business, events, and the Things to Do in Granbury guide." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f6f1e7;
+        --surface: #fffdf7;
+        --surface-2: #efe7d5;
+        --ink: #22271f;
+        --ink-soft: #55604f;
+        --ink-faint: #7c8574;
+        --line: #ddd2ba;
+        --line-strong: #b3a582;
+        --brick: #b23a26;
+        --brick-deep: #8c2a1a;
+        --brick-soft: #f6e3dc;
+        --pine: #1f4a3a;
+        --pine-deep: #123125;
+        --pine-soft: #dfeade;
+        --gold: #b9822c;
+        --gold-soft: #f3e8cf;
+        --shadow: 0 12px 32px rgba(46, 36, 18, 0.13);
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #171a16;
+          --surface: #20241e;
+          --surface-2: #262b23;
+          --ink: #ece7d8;
+          --ink-soft: #b6bda9;
+          --ink-faint: #8d957f;
+          --line: #39412f;
+          --line-strong: #5a6450;
+          --brick: #e0704f;
+          --brick-deep: #e0704f;
+          --brick-soft: #3a2620;
+          --pine: #8fc3a8;
+          --pine-deep: #0f1f18;
+          --pine-soft: #22352a;
+          --gold: #d9a84e;
+          --gold-soft: #38301c;
+          --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: var(--brick-deep); }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .slab { font-family: "Zilla Slab", Georgia, serif; }
+
+      /* ---------- Mockup bar ---------- */
+      .mockbar {
+        background: var(--pine-deep);
+        color: #e9e4d2;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+      }
+      .mockbar .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
+      .mockbar strong { color: #fff; font-weight: 600; }
+      .mockbar .dot { color: var(--gold); }
+
+      /* ---------- Masthead ---------- */
+      .dateline {
+        display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between;
+        padding: 12px 0 10px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-soft);
+        border-bottom: 1px solid var(--line);
+      }
+      .masthead { text-align: center; padding: 26px 0 6px; }
+      .masthead .over {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.28em;
+        color: var(--brick); text-transform: uppercase; margin: 0 0 6px;
+      }
+      .wordmark {
+        font-family: "Zilla Slab", Georgia, serif; font-weight: 700;
+        font-size: clamp(42px, 8.5vw, 84px); line-height: 0.98; letter-spacing: -0.01em;
+        margin: 0; color: var(--ink);
+      }
+      .wordmark .the { display: block; font-size: 0.34em; font-weight: 600; letter-spacing: 0.42em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+      .masthead .tagline { margin: 12px auto 0; max-width: 560px; color: var(--ink-soft); font-size: 16.5px; }
+      .mast-rule { display: flex; align-items: center; gap: 14px; margin: 20px 0 0; color: var(--brick); }
+      .mast-rule::before, .mast-rule::after { content: ""; flex: 1; border-top: 3px double var(--line-strong); }
+      .mast-rule svg { flex: none; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav .wrap { display: flex; align-items: center; gap: 6px; padding-top: 6px; padding-bottom: 6px; flex-wrap: wrap; }
+      .nav a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px;
+        padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
+      }
+      .nav a:hover { background: var(--surface-2); }
+      .nav a.btn-brick { color: #fff; }
+      .nav a.btn-brick:hover { background: var(--brick-deep); }
+      .nav .spacer { flex: 1; }
+      .nav .next-issue { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); padding: 6px 4px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; padding: 10px 20px; border-radius: 8px; border: 0; cursor: pointer;
+        font: 600 15px "Public Sans", sans-serif; text-decoration: none;
+      }
+      .btn-brick { background: var(--brick); color: #fff; }
+      .btn-brick:hover { background: var(--brick-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-brick:hover { background: #c85a3e; } }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); }
+      .btn-ghost:hover { border-color: var(--ink); }
+    </style>
+    <style>
+      /* ---------- Hero / latest briefing ---------- */
+      .hero { padding: 34px 0 8px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 34px; align-items: start; }
+      .issue-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        color: var(--brick-deep); background: var(--brick-soft);
+        padding: 7px 12px; border-radius: 999px; margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-family: "Zilla Slab", Georgia, serif; font-weight: 700;
+        font-size: clamp(31px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.01em;
+      }
+      .hero .lede { font-size: 18px; color: var(--ink-soft); margin: 0 0 22px; max-width: 52ch; }
+      .hero-photo { position: relative; }
+      .hero-photo img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+      .hero-photo figcaption {
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        font-size: 12.5px; color: var(--ink-faint); padding-top: 8px;
+      }
+      .overview {
+        background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brick);
+        border-radius: var(--radius); padding: 20px 22px 8px; box-shadow: var(--shadow);
+      }
+      .overview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+      .overview-head h2 { font-family: "Zilla Slab", serif; font-size: 21px; margin: 0; }
+      .overview-head .clock { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--brick); font-weight: 600; white-space: nowrap; }
+      .overview ul { list-style: none; margin: 6px 0 10px; padding: 0; }
+      .overview li { padding: 10px 0 10px 26px; position: relative; border-top: 1px dashed var(--line); font-size: 15.5px; }
+      .overview li:first-child { border-top: 0; }
+      .overview li::before {
+        content: ""; position: absolute; left: 2px; top: 17px; width: 9px; height: 9px;
+        background: var(--brick); transform: rotate(45deg);
+      }
+      .overview li strong { font-weight: 700; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 44px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+      .sec-head h2 { font-family: "Zilla Slab", serif; font-weight: 700; font-size: clamp(26px, 3.6vw, 34px); margin: 0; display: flex; align-items: center; gap: 12px; }
+      .sec-head h2 .no {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: #fff;
+        background: var(--pine); border-radius: 6px; padding: 5px 9px; letter-spacing: 0.04em;
+      }
+      @media (prefers-color-scheme: dark) { .sec-head h2 .no { color: #10231a; background: var(--pine); } }
+      .sec-head p { margin: 0; color: var(--ink-soft); max-width: 46ch; font-size: 15px; }
+      .sec-head a.more { font-weight: 600; font-size: 14.5px; white-space: nowrap; }
+
+      /* City business — ledger */
+      .ledger { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .ledger-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 18px; padding: 18px 22px; border-top: 1px solid var(--line); align-items: start; }
+      .ledger-row:first-child { border-top: 0; }
+      .ledger-row:hover { background: var(--surface-2); }
+      .ledger .body-name { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); padding-top: 4px; }
+      .ledger h3 { font-family: "Zilla Slab", serif; font-size: 19px; margin: 0 0 4px; }
+      .ledger p { margin: 0; color: var(--ink-soft); font-size: 14.5px; max-width: 62ch; }
+      .verdict { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+      .v-approved { background: var(--pine-soft); color: var(--pine); }
+      @media (prefers-color-scheme: dark) { .v-approved { color: #a9d8bd; } }
+      .v-discussed { background: var(--gold-soft); color: #7c5410; }
+      @media (prefers-color-scheme: dark) { .v-discussed { color: #e5bd6a; } }
+      .v-tabled { background: var(--brick-soft); color: var(--brick-deep); }
+
+      /* Events */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .chip {
+        min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line-strong); background: transparent; color: var(--ink);
+        font: 600 14px "Public Sans", sans-serif;
+      }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .event {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; display: flex; gap: 16px; align-items: flex-start;
+      }
+      .event[hidden] { display: none; }
+      .event .date {
+        flex: none; text-align: center; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 8px; padding: 8px 0 6px; width: 62px;
+      }
+      .event .date .dow { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--brick); text-transform: uppercase; }
+      .event .date .dom { display: block; font-family: "Zilla Slab", serif; font-weight: 700; font-size: 26px; line-height: 1.1; }
+      .event .date .mon { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); text-transform: uppercase; }
+      .event h3 { font-size: 16.5px; margin: 0 0 4px; line-height: 1.3; }
+      .event p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+      .event .where { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); margin-top: 6px; display: block; }
+
+      /* Spotlight */
+      .spotlight { display: grid; grid-template-columns: 1.25fr 1fr; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--pine-deep); color: #f0ead8; }
+      .spotlight img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+      .spotlight .txt { padding: 34px 34px 30px; }
+      .spotlight .k { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #d9a84e; margin: 0 0 12px; }
+      .spotlight h3 { font-family: "Zilla Slab", serif; font-size: clamp(25px, 3vw, 33px); line-height: 1.12; margin: 0 0 12px; }
+      .spotlight p { color: #cfd2bd; font-size: 15.5px; margin: 0 0 14px; }
+      .spotlight a { color: #f0ead8; font-weight: 700; }
+
+      /* Advertise / Featured Business */
+      .ad-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: stretch; }
+      .ad-example {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column;
+      }
+      .ad-example-top {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: var(--gold-soft); border-bottom: 1px solid var(--line);
+        padding: 10px 18px;
+      }
+      .ad-example-top .label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c5410; }
+      @media (prefers-color-scheme: dark) { .ad-example-top .label { color: #e5bd6a; } }
+      .ad-example-top .sample { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint); }
+      .ad-hero { margin: 0; border-bottom: 1px solid var(--line); background: #111; }
+      .ad-hero img { width: 100%; height: 290px; object-fit: cover; object-position: center 38%; display: block; }
+      .ad-hero figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--ink-faint); background: var(--surface); padding: 7px 18px; }
+      .ad-hero figcaption a { font-weight: 600; }
+      .ad-example-body { padding: 22px 22px 20px; display: flex; flex-direction: column; flex: 1; }
+      .ad-biz-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+      .ad-mark {
+        flex: none; width: 58px; height: 58px; border-radius: 50%;
+        background: var(--brick); color: #fff; display: grid; place-items: center;
+        font-family: "Zilla Slab", serif; font-weight: 700; font-size: 22px; line-height: 1;
+        border: 3px solid var(--brick-soft); outline: 1.5px solid var(--brick);
+      }
+      .ad-example h3 { font-family: "Zilla Slab", serif; font-size: 28px; line-height: 1.05; margin: 2px 0 4px; }
+      .ad-example .biz-type { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brick); font-weight: 600; margin: 0; }
+      .ad-example p { color: var(--ink-soft); font-size: 15px; margin: 0 0 12px; }
+      .ad-example p strong { color: var(--ink); }
+      .ad-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 16px; }
+      .ad-tags span { font-size: 12.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); padding: 5px 9px; border-radius: 999px; }
+      .ad-example .ad-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .ad-note { font-size: 12.5px; color: var(--ink-faint); margin: 12px 0 0 !important; }
+      .ad-options { background: var(--pine-deep); color: #f0ead8; border-radius: var(--radius); padding: 24px 22px 20px; }
+      .ad-options h3 { font-family: "Zilla Slab", serif; font-size: 22px; margin: 0 0 6px; color: #fff; }
+      .ad-options > p { color: #cfd2bd; font-size: 14.5px; margin: 0 0 16px; }
+      .ad-options ul { list-style: none; margin: 0 0 18px; padding: 0; }
+      .ad-options li { padding: 12px 0; border-top: 1px solid rgba(240,234,216,0.18); }
+      .ad-options li:first-child { border-top: 0; padding-top: 2px; }
+      .ad-options li strong { display: block; font-size: 15px; color: #fff; margin-bottom: 2px; }
+      .ad-options li span { font-size: 13.5px; color: #cfd2bd; line-height: 1.45; display: block; }
+      .ad-options .btn-light { background: #f0ead8; color: var(--pine-deep); width: 100%; }
+      .ad-options .btn-light:hover { background: #fff; }
+
+      /* Guide */
+      .guide-band { background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 8px 0 46px; }
+      .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+      .guide-card img { width: 100%; height: 168px; object-fit: cover; }
+      .guide-card .txt { padding: 18px 20px 20px; }
+      .guide-card h3 { font-family: "Zilla Slab", serif; font-size: 20px; margin: 0 0 6px; }
+      .guide-card p { margin: 0 0 12px; color: var(--ink-soft); font-size: 14.5px; }
+      .guide-card .meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--brick); font-weight: 600; }
+      .guide-more { margin-top: 18px; font-size: 15px; color: var(--ink-soft); }
+      .guide-more strong { color: var(--ink); }
+
+      /* Signup */
+      .signup { margin-top: 48px; background: var(--brick); border-radius: var(--radius); color: #fff; padding: 38px 36px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; box-shadow: var(--shadow); }
+      .signup h2 { font-family: "Zilla Slab", serif; font-size: clamp(26px, 3.4vw, 36px); margin: 0 0 10px; line-height: 1.1; }
+      .signup p { margin: 0; color: #f6ddd4; font-size: 16px; max-width: 44ch; }
+      .signup form { display: flex; gap: 10px; flex-wrap: wrap; }
+      .signup label { position: absolute; left: -9999px; }
+      .signup input[type="email"] {
+        flex: 1 1 230px; min-height: 50px; border-radius: 8px; border: 0; padding: 12px 16px;
+        font: 400 16px "Public Sans", sans-serif; color: #22271f; background: #fff;
+      }
+      .signup .btn-dark { background: var(--pine-deep); color: #fff; min-height: 50px; }
+      .signup .btn-dark:hover { background: #0b2016; }
+      .signup .fine { grid-column: 1 / -1; font-size: 13px; color: #f0cfc2; margin: 0; }
+      .signup .done { font-size: 17px; font-weight: 600; background: rgba(0,0,0,0.18); border-radius: 8px; padding: 16px 18px; }
+
+      /* Archive */
+      .archive { border-top: 2px solid var(--ink); }
+      .arch-row { display: grid; grid-template-columns: 128px 1fr auto; gap: 18px; align-items: baseline; padding: 15px 6px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+      .arch-row:hover { background: var(--surface); }
+      .arch-row .when { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-faint); }
+      .arch-row .what { font-family: "Zilla Slab", serif; font-size: 18.5px; font-weight: 600; }
+      .arch-row .no { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--brick); font-weight: 600; }
+
+      /* Mockup notes + footer */
+      .notes { margin-top: 52px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 22px 24px; background: var(--surface); }
+      .notes h2 { font-family: "Zilla Slab", serif; font-size: 20px; margin: 0 0 10px; }
+      .notes ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; }
+      .notes li { margin-bottom: 6px; }
+      footer { margin-top: 44px; border-top: 3px double var(--line-strong); padding: 26px 0 40px; }
+      footer .cols { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; align-items: flex-start; }
+      footer .fm { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 22px; }
+      footer p { color: var(--ink-soft); font-size: 13.5px; margin: 6px 0 0; max-width: 52ch; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+      footer nav a { padding: 8px 2px; min-height: 36px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-photo { order: -1; }
+        .hero-photo img { min-height: 230px; }
+        .events { grid-template-columns: 1fr 1fr; }
+        .guide-grid { grid-template-columns: 1fr; }
+        .guide-card img { height: 190px; }
+        .spotlight { grid-template-columns: 1fr; }
+        .spotlight img { min-height: 210px; max-height: 260px; }
+        .ad-grid { grid-template-columns: 1fr; }
+        .ad-hero img { height: 230px; }
+        .signup { grid-template-columns: 1fr; padding: 30px 24px; }
+        .ledger-row { grid-template-columns: 1fr auto; }
+        .ledger .body-name { grid-column: 1 / -1; padding-top: 0; }
+        .arch-row { grid-template-columns: 1fr auto; }
+        .arch-row .when { grid-column: 1 / -1; order: 3; }
+      }
+      @media (max-width: 560px) {
+        .events { grid-template-columns: 1fr; }
+        .nav .next-issue { display: none; }
+        .masthead { padding-top: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="mockbar" role="note">
+      <div class="wrap">
+        <span><strong>DESIGN MOCKUP</strong> <span class="dot">●</span> The GitHub Pages version — standalone site, custom domain, published direct. Sample content throughout.</span>
+        <span>thegranburyroundup.com</span>
+      </div>
+    </div>
+
+    <header class="wrap">
+      <div class="dateline">
+        <span>Granbury, Texas · Hood County</span>
+        <span>Saturday, November 28, 2026</span>
+        <span>New briefings Wednesdays &amp; Fridays</span>
+      </div>
+      <div class="masthead">
+        <p class="over">The</p>
+        <h2 class="wordmark">Granbury Roundup</h2>
+        <p class="tagline">What happened, what's coming up, and what's worth knowing around Granbury — in about a minute, twice a week.</p>
+        <div class="mast-rule" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.3l-6.6 3.7 1.6-7.4L1.4 9.5l7.5-.8z"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Site">
+      <div class="wrap">
+        <a href="#latest">Latest Briefing</a>
+        <a href="#city-business">City Business</a>
+        <a href="#events">Events</a>
+        <a href="#spotlight">Spotlight</a>
+        <a href="#advertise">Advertise</a>
+        <a href="#guide">Things to Do</a>
+        <a href="#archive">Archive</a>
+        <span class="spacer"></span>
+        <span class="next-issue" id="nextIssue">Next briefing: —</span>
+        <a class="btn btn-brick" href="#subscribe" style="min-height:44px;">Subscribe free</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- ================= LATEST BRIEFING ================= -->
+      <section class="hero" id="latest" aria-labelledby="latest-h">
+        <div class="hero-grid">
+          <div>
+            <span class="issue-tag">BRIEFING No. 10 — FRIDAY, NOVEMBER 27, 2026</span>
+            <h1 id="latest-h">The Square lights up, the county talks roads, and the holiday season officially starts</h1>
+            <p class="lede">The first big holiday weekend on the Square, a Commissioners Court session heavy on road work, and a full slate of shows and markets between now and Wednesday. Here's the whole week in one read.</p>
+
+            <div class="overview" aria-labelledby="ov-h">
+              <div class="overview-head">
+                <h2 id="ov-h">The 60-Second Overview</h2>
+                <span class="clock">READS IN ABOUT A MINUTE</span>
+              </div>
+              <ul>
+                <li><strong>Lights are on.</strong> The Historic Square is lit for the season — expect the year's biggest weekend crowds downtown, and plan parking accordingly.</li>
+                <li><strong>Roads top the county agenda.</strong> Commissioners Court worked through 2027 road priorities, with the Hwy 377 corridor getting most of the attention.</li>
+                <li><strong>The Opera House holiday run opens.</strong> The 1886 Opera House starts its holiday production this weekend — Saturday evening is the performance to book first.</li>
+                <li><strong>Market morning, Saturday.</strong> The farmers market is on the Square Saturday morning, holiday vendors included.</li>
+                <li><strong>One closure to know.</strong> Streets immediately around the Square close to traffic on weekend evenings through December.</li>
+              </ul>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-brick" href="#city-business">Read the full briefing</a>
+              <a class="btn btn-ghost" href="#archive">Past briefings</a>
+            </div>
+          </div>
+
+          <figure class="hero-photo" style="margin:0;">
+            <img src="assets/hero-courthouse.jpg" alt="Aerial view of the Hood County Courthouse clock tower and the Historic Square in Granbury, Texas, with Lake Granbury behind it" />
+            <figcaption>
+              <span>The Hood County Courthouse and the Square, with Lake Granbury beyond.</span>
+              <span>Photo: Visit Granbury</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= CITY BUSINESS ================= -->
+      <section class="block" id="city-business" aria-labelledby="cb-h">
+        <div class="sec-head">
+          <h2 id="cb-h"><span class="no">01</span> City Business</h2>
+          <p>What city and county government actually decided this week — no agenda-speak, just the outcome and why it matters here.</p>
+        </div>
+        <div class="ledger">
+          <article class="ledger-row">
+            <span class="body-name">Commissioners Court</span>
+            <div>
+              <h3>2027 road priorities, Hwy 377 first</h3>
+              <p>The court worked through next year's road priority list. The Hwy 377 corridor drew the longest discussion — growth on the east side keeps pushing it to the top of the pile.</p>
+            </div>
+            <span class="verdict v-discussed">Discussed</span>
+          </article>
+          <article class="ledger-row">
+            <span class="body-name">City of Granbury</span>
+            <div>
+              <h3>Holiday street closures around the Square</h3>
+              <p>Streets immediately around the Square close to traffic on weekend evenings through December for holiday events. Shop and restaurant access stays open — it's a park-once-and-walk setup.</p>
+            </div>
+            <span class="verdict v-approved">Approved</span>
+          </article>
+          <article class="ledger-row">
+            <span class="body-name">City Council</span>
+            <div>
+              <h3>Short-term rental rules head back for more work</h3>
+              <p>The proposed update to short-term rental rules was sent back rather than voted on. Expect it to resurface on a January agenda — lake-area homeowners, this one's still live.</p>
+            </div>
+            <span class="verdict v-tabled">Tabled</span>
+          </article>
+          <article class="ledger-row">
+            <span class="body-name">Granbury ISD</span>
+            <div>
+              <h3>Holiday break dates locked in</h3>
+              <p>The district confirmed its December break calendar. If your house runs on the school schedule — most of Granbury does — the dates are in this week's full briefing.</p>
+            </div>
+            <span class="verdict v-approved">Approved</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= EVENTS ================= -->
+      <section class="block" id="events" aria-labelledby="ev-h">
+        <div class="sec-head">
+          <h2 id="ev-h"><span class="no">02</span> Events This Week</h2>
+          <p>The short list — what's actually worth leaving the house for between now and the next briefing.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter events">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="weekend" aria-pressed="false">This weekend</button>
+          <button class="chip" type="button" data-filter="arts" aria-pressed="false">Arts &amp; music</button>
+          <button class="chip" type="button" data-filter="family" aria-pressed="false">Family</button>
+          <button class="chip" type="button" data-filter="civic" aria-pressed="false">Civic</button>
+        </div>
+        <div class="events" id="eventGrid">
+          <article class="event" data-cat="weekend family">
+            <div class="date"><span class="dow">Sat</span><span class="dom">28</span><span class="mon">Nov</span></div>
+            <div>
+              <h3>Farmers Market on the Square</h3>
+              <p>Holiday vendors join the regular lineup — baked goods, local produce, and gifts.</p>
+              <span class="where">HISTORIC SQUARE · MORNING</span>
+            </div>
+          </article>
+          <article class="event" data-cat="weekend arts">
+            <div class="date"><span class="dow">Sat</span><span class="dom">28</span><span class="mon">Nov</span></div>
+            <div>
+              <h3>Holiday production opens — Granbury Opera House</h3>
+              <p>Opening weekend for the holiday run at the 1886 Opera House, right on the Square.</p>
+              <span class="where">GRANBURY OPERA HOUSE · EVENING</span>
+            </div>
+          </article>
+          <article class="event" data-cat="weekend arts family">
+            <div class="date"><span class="dow">Sun</span><span class="dom">29</span><span class="mon">Nov</span></div>
+            <div>
+              <h3>Live music &amp; lights on the Square</h3>
+              <p>An easy Sunday evening downtown — music, lit storefronts, and the courthouse tree.</p>
+              <span class="where">HISTORIC SQUARE · EVENING</span>
+            </div>
+          </article>
+          <article class="event" data-cat="civic">
+            <div class="date"><span class="dow">Wed</span><span class="dom">2</span><span class="mon">Dec</span></div>
+            <div>
+              <h3>City Council meeting</h3>
+              <p>Regular session. The short-term rental conversation may not be back yet, but the agenda posts Monday.</p>
+              <span class="where">CITY HALL · EVENING</span>
+            </div>
+          </article>
+          <article class="event" data-cat="family">
+            <div class="date"><span class="dow">Thu</span><span class="dom">3</span><span class="mon">Dec</span></div>
+            <div>
+              <h3>Holiday parade night</h3>
+              <p>The lighted parade rolls through downtown — get there early, the Square fills up fast.</p>
+              <span class="where">DOWNTOWN · EVENING</span>
+            </div>
+          </article>
+          <article class="event" data-cat="arts">
+            <div class="date"><span class="dow">Fri</span><span class="dom">4</span><span class="mon">Dec</span></div>
+            <div>
+              <h3>First Friday on the Square</h3>
+              <p>Shops and galleries stay open late; the easiest night of the month to do your holiday shopping local.</p>
+              <span class="where">HISTORIC SQUARE · EVENING</span>
+            </div>
+          </article>
+        </div>
+        <p id="noEvents" hidden style="color:var(--ink-soft); margin-top:14px;">Nothing in that category this week — check the full list.</p>
+      </section>
+
+      <!-- ================= SPOTLIGHT ================= -->
+      <section class="block" id="spotlight" aria-labelledby="sp-h">
+        <div class="sec-head">
+          <h2 id="sp-h"><span class="no">03</span> The Spotlight</h2>
+          <p>One Granbury story, told properly, every issue.</p>
+        </div>
+        <article class="spotlight">
+          <img src="assets/square-dusk.jpg" alt="The Historic Square in Granbury at dusk, storefronts lit under a pink and blue evening sky" />
+          <div class="txt">
+            <p class="k">This week's feature</p>
+            <h3>The Square, after dark</h3>
+            <p>For about five weeks a year, downtown Granbury runs on a different clock. The lights go up, the shops stay open, and the Square turns into the town's living room — people who haven't crossed paths since summer end up on the same corner.</p>
+            <p>This week's spotlight walks the Square at dusk: who's open late, where the crowds thin out, and the corners worth knowing before the season peaks.</p>
+            <a href="#spotlight">Read the feature →</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= ADVERTISE / FEATURED BUSINESS ================= -->
+      <section class="block" id="advertise" aria-labelledby="ad-h">
+        <div class="sec-head">
+          <h2 id="ad-h"><span class="no">04</span> Reach Granbury</h2>
+          <p>How a local business shows up in the Roundup — a sponsored spotlight in the briefing and on the homepage. This is what that slot looks like.</p>
+        </div>
+        <div class="ad-grid">
+          <article class="ad-example" aria-label="Example sponsored spotlight — Salsa Boss">
+            <div class="ad-example-top">
+              <span class="label">Sponsored Spotlight</span>
+              <span class="sample">EXAMPLE PLACEMENT</span>
+            </div>
+            <figure class="ad-hero">
+              <img src="assets/salsa-boss-hero.webp" alt="Salsa Boss hero image — the owner holding a stone bowl of salsa at a table of fresh tomatoes, peppers and limes, with the words Good Salsa Brings People Together" />
+              <figcaption>
+                <span>Hero image from the Salsa Boss website</span>
+                <a href="https://www.salsabosstexas.com/" target="_blank" rel="noopener">salsabosstexas.com</a>
+              </figcaption>
+            </figure>
+            <div class="ad-example-body">
+              <div class="ad-biz-head">
+                <span class="ad-mark" aria-hidden="true">SB</span>
+                <div>
+                  <h3>Salsa Boss</h3>
+                  <p class="biz-type">Family owned · Made with passion in Texas</p>
+                </div>
+              </div>
+              <p><strong>From our family to your table.</strong> Salsa Boss started at local farmers markets and now sells salsas, BBQ sauces, olive oils, and balsamics online — salsas run from Very Mild Damnnnn with no heat, just flavor, all the way to Hot Damn, in 16 oz jars. Good salsa. Good people. A little heat.</p>
+              <p>That's the pitch a sponsor gets in this spot: a short, plainspoken write-up in the business's own voice, in front of the same Granbury readers who open the briefing every Wednesday and Friday.</p>
+              <div class="ad-tags" aria-label="Business details">
+                <span>Family owned</span>
+                <span>Made in Texas</span>
+                <span>Mild to Hot Damn</span>
+              </div>
+              <div class="ad-actions">
+                <a class="btn btn-brick" href="https://www.salsabosstexas.com/" target="_blank" rel="noopener">Visit Salsa Boss →</a>
+                <a class="btn btn-ghost" href="#subscribe">Get featured like this</a>
+              </div>
+              <p class="ad-note">Placeholder example using a real local business Ryan works closely with — hero photo pulled from their live site to show a real placement, not a paid ad.</p>
+            </div>
+          </article>
+
+          <aside class="ad-options" aria-labelledby="ad-opt-h">
+            <h3 id="ad-opt-h">Get featured</h3>
+            <p>Three simple ways in — no rate card yet, while the audience is building.</p>
+            <ul>
+              <li>
+                <strong>Briefing sponsor</strong>
+                <span>Your name and a line or two at the top of a Wednesday or Friday issue.</span>
+              </li>
+              <li>
+                <strong>Business spotlight</strong>
+                <span>A fuller feature like the Salsa Boss example — on the homepage and in the briefing.</span>
+              </li>
+              <li>
+                <strong>Featured event</strong>
+                <span>Your event called out in the calendar and as a weekend pick.</span>
+              </li>
+            </ul>
+            <a class="btn btn-light" href="#subscribe">Advertise with us</a>
+          </aside>
+        </div>
+      </section>
+</main>
+
+    <!-- ================= GUIDE ================= -->
+    <div class="guide-band" id="guide">
+      <div class="wrap">
+        <section class="block" style="padding-top:38px;" aria-labelledby="gd-h">
+          <div class="sec-head">
+            <h2 id="gd-h">Things to Do in Granbury</h2>
+            <a class="more" href="#guide">Open the full guide →</a>
+          </div>
+          <p style="color:var(--ink-soft); max-width:64ch; margin:-6px 0 20px;">The evergreen guide — the page that answers "what's there to do in Granbury?" for visitors, new neighbors, and anyone with family in town. Every weekly briefing points back here.</p>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <img src="assets/downtown-street.jpg" alt="Historic storefronts along a street on the Granbury Square under a clear blue sky" />
+              <div class="txt">
+                <h3>The Historic Square</h3>
+                <p>One of Texas's best-preserved courthouse squares — shops, restaurants, and the 1890 Hood County Courthouse at the center of it all.</p>
+                <span class="meta">START HERE · HALF A DAY</span>
+              </div>
+            </article>
+            <article class="guide-card">
+              <img src="assets/opera-house.webp" alt="The stone facade of the 1886 Granbury Opera House with its marquee, on the Historic Square" />
+              <div class="txt">
+                <h3>Granbury Opera House</h3>
+                <p>A working 1886 opera house putting on live productions year-round — the Square's anchor since before the courthouse had a clock.</p>
+                <span class="meta">LIVE THEATRE · EVENINGS</span>
+              </div>
+            </article>
+            <article class="guide-card">
+              <img src="assets/lake-sunset.jpg" alt="Sunset over Lake Granbury, golden light reflecting on calm water" />
+              <div class="txt">
+                <h3>Lake Granbury &amp; City Beach</h3>
+                <p>Five miles of Brazos River lake wrapped around town. City Beach Park is the easy on-ramp: sand, swimming, and the best sunset seat in the county.</p>
+                <span class="meta">ON THE WATER · ALL DAY</span>
+              </div>
+            </article>
+          </div>
+          <p class="guide-more"><strong>Also in the guide:</strong> Acton Nature Center · the Granbury Railroad Depot · Revolver Brewing · Fossil Rim day trips · the Hood County Jail Museum · where to eat on the Square.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ================= SUBSCRIBE ================= -->
+      <section class="signup" id="subscribe" aria-labelledby="su-h">
+        <div>
+          <h2 id="su-h">Get the Roundup in your inbox</h2>
+          <p>The site is always here when you want it. The email is the nudge: the 60-second overview and a link to the full briefing, every Wednesday and Friday morning.</p>
+        </div>
+        <div id="signupBox">
+          <form id="signupForm" novalidate>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <button class="btn btn-dark" type="submit">Join free</button>
+          </form>
+        </div>
+        <p class="fine">Free. No spam, no selling your address — unsubscribe any time. Email handled by beehiiv; the site stays right here.</p>
+      </section>
+
+      <!-- ================= ARCHIVE ================= -->
+      <section class="block" id="archive" aria-labelledby="ar-h">
+        <div class="sec-head">
+          <h2 id="ar-h">The Archive</h2>
+          <p>Every briefing since the first one — this is what a website gets you that an inbox doesn't: the whole run, browsable.</p>
+        </div>
+        <div class="archive">
+          <a class="arch-row" href="#archive">
+            <span class="when">Wed · Nov 25, 2026</span>
+            <span class="what">Thanksgiving week: what's open, what's closed, and the weekend crowd plan</span>
+            <span class="no">No. 9</span>
+          </a>
+          <a class="arch-row" href="#archive">
+            <span class="when">Fri · Nov 20, 2026</span>
+            <span class="what">School board recap, lake drawdown questions, and holiday events start landing</span>
+            <span class="no">No. 8</span>
+          </a>
+          <a class="arch-row" href="#archive">
+            <span class="when">Wed · Nov 18, 2026</span>
+            <span class="what">County budget season opens, plus the Square's holiday schedule takes shape</span>
+            <span class="no">No. 7</span>
+          </a>
+          <a class="arch-row" href="#archive">
+            <span class="when">Fri · Nov 13, 2026</span>
+            <span class="what">Playoff football, a courthouse lawn plan, and the first cold snap</span>
+            <span class="no">No. 6</span>
+          </a>
+          <a class="arch-row" href="#archive">
+            <span class="when">Wed · Oct 28, 2026</span>
+            <span class="what">The first Roundup: why this exists, and what it'll cover every week</span>
+            <span class="no">No. 1</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= MOCKUP NOTES ================= -->
+      <aside class="notes" aria-labelledby="nt-h">
+        <h2 id="nt-h">Mockup notes — what you're looking at</h2>
+        <ul>
+          <li><strong>Standalone site on GitHub Pages</strong>, same setup as dcbe.net — free hosting, and new briefings publish straight to the site. No editor, no paste step, no paid API.</li>
+          <li><strong>Custom domain:</strong> thegranburyroundup.com points here when you're ready to buy it. Until then it can live on the free github.io address.</li>
+          <li><strong>Email stays on beehiiv</strong> for the Wednesday/Friday sends — just shorter: the overview plus a link back to the full briefing here.</li>
+          <li><strong>Separate from rl74.com</strong> — the Roundup keeps its own name and brand; your site links to it as a project, and the footer here credits you back.</li>
+          <li><strong>Reach Granbury</strong> shows how advertising would work — the Salsa Boss card is a placeholder example of a sponsored spotlight (a real local business, not a paid placement), now using the actual hero image from salsabosstexas.com, next to the three ways in: briefing sponsor, business spotlight, and featured event.</li>
+          <li>All stories, events, and dates above are <strong>sample content</strong> to show the layout — the real briefings drop into the same slots.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <span class="fm">The Granbury Roundup</span>
+            <p>A local briefing for Granbury &amp; Hood County, Texas. Published Wednesdays and Fridays.<br />
+            By Ryan Leonard · <a href="https://rl74.com" target="_blank" rel="noopener">rl74.com</a></p>
+          </div>
+          <nav aria-label="Footer">
+            <a href="#latest">Latest</a>
+            <a href="#city-business">City Business</a>
+            <a href="#events">Events</a>
+            <a href="#advertise">Advertise</a>
+            <a href="#guide">Things to Do</a>
+            <a href="#archive">Archive</a>
+            <a href="#subscribe">Subscribe</a>
+          </nav>
+        </div>
+        <p style="margin-top:20px; font-size:12.5px; color:var(--ink-faint);">Photos: Visit Granbury (courthouse) · Brazos River Authority (Lake Granbury) · Granbury Square at dusk via Dental Country · Opera House &amp; Square storefronts via Family Destinations Guide · Salsa Boss hero image via salsabosstexas.com. Homepage design mockup — sample issue content.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Next briefing: the next Wednesday or Friday (or today, if it is one).
+        var el = document.getElementById('nextIssue');
+        if (el) {
+          var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+          var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          var d = new Date(); d.setHours(0,0,0,0);
+          var label = null;
+          for (var i = 0; i < 8; i++) {
+            var t = new Date(d.getTime() + i * 86400000);
+            if (t.getDay() === 3 || t.getDay() === 5) {
+              label = (i === 0 ? 'Today' : days[t.getDay()]) + ', ' + months[t.getMonth()] + ' ' + t.getDate();
+              break;
+            }
+          }
+          el.textContent = 'Next briefing: ' + label;
+        }
+
+        // Event category filter
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#eventGrid .event'));
+        var empty = document.getElementById('noEvents');
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+            chip.setAttribute('aria-pressed', 'true');
+            var f = chip.getAttribute('data-filter');
+            var shown = 0;
+            cards.forEach(function (card) {
+              var cats = (card.getAttribute('data-cat') || '').split(' ');
+              var show = f === 'all' || cats.indexOf(f) !== -1;
+              card.hidden = !show;
+              if (show) shown++;
+            });
+            if (empty) empty.hidden = shown !== 0;
+          });
+        });
+
+        // Subscribe (mockup): in the live build this form hands off to beehiiv.
+        var form = document.getElementById('signupForm');
+        var box = document.getElementById('signupBox');
+        if (form && box) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var input = document.getElementById('email');
+            var val = (input.value || '').trim();
+            if (!val || val.indexOf('@') === -1) {
+              input.focus();
+              input.setAttribute('aria-invalid', 'true');
+              input.style.boxShadow = '0 0 0 3px #ffd9a8';
+              return;
+            }
+            box.innerHTML = '<p class="done">You\'re on the list — see you Wednesday. <span style="font-weight:400; font-size:14px;">(Mockup only: in the live build, this signup connects to beehiiv.)</span></p>';
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
